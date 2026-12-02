@@ -20,29 +20,29 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
 
   return (
     <article className="plate flex flex-col" data-reveal>
-      <div className="framed relative aspect-square overflow-hidden bg-[var(--color-paper-2)]">
+      <div className="framed relative aspect-[5/4] overflow-hidden bg-[var(--color-paper-2)]">
         <Image
           src={product.image}
           alt={product.alt}
           fill
-          sizes="(max-width: 900px) 92vw, 44vw"
+          sizes="(max-width: 900px) 92vw, 32vw"
           className="object-cover"
         />
-        <span className="t-data absolute top-4 left-4 bg-[color-mix(in_srgb,var(--color-paper)_88%,transparent)] px-2.5 py-1 text-[var(--color-brass)]">
+        <span className="t-data absolute top-3.5 left-3.5 bg-[color-mix(in_srgb,var(--color-paper)_88%,transparent)] px-2.5 py-1 text-[var(--color-brass)]">
           {plate}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 md:p-7">
-        <p className="t-deva-display text-[1.35rem] leading-none text-[var(--color-brass)]">
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <p className="t-deva-display text-[1.15rem] leading-none text-[var(--color-brass)]">
           {product.devanagari}
         </p>
-        <h3 className="t-h2 mt-2">{product.name}</h3>
+        <h3 className="t-h3 mt-1.5 text-[1.3rem]">{product.name}</h3>
         <p className="t-small mt-1 text-[var(--color-ink-2)]">{product.subtitle}</p>
 
-        <p className="t-body mt-4 text-[0.98rem] text-[var(--color-ink-2)]">{product.summary}</p>
+        <p className="t-body mt-3.5 text-[0.94rem] text-[var(--color-ink-2)]">{product.summary}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+        <ul className="mt-4 flex flex-wrap gap-x-3.5 gap-y-2">
           {product.claims.map((claim) => (
             <li key={claim} className="t-label flex items-center gap-1.5 text-[var(--color-leaf)]">
               <Lotus className="h-2.5 w-2.5" />
@@ -51,7 +51,7 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
           ))}
         </ul>
 
-        <dl className="mt-6 space-y-1.5 border-t border-[var(--rule)] pt-5">
+        <dl className="mt-5 space-y-1.5 border-t border-[var(--rule)] pt-4">
           {product.specs.slice(0, 4).map((spec) => (
             <div key={spec.label} className="leader t-small text-[var(--color-ink-2)]">
               <span>{spec.label}</span>
@@ -61,7 +61,7 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
           ))}
         </dl>
 
-        <div className="mt-auto pt-7">
+        <div className="mt-auto pt-6">
           {product.variants.length > 1 && (
             <fieldset className="mb-5">
               <legend className="t-label mb-2.5 text-[var(--color-brass)]">Size</legend>
@@ -90,7 +90,7 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
 
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[var(--rule)] pt-5">
             <p className="flex items-baseline gap-2.5">
-              <span className="t-h2 num leading-none">{formatINR(variant.price)}</span>
+              <span className="t-h3 num text-[1.6rem] leading-none">{formatINR(variant.price)}</span>
               {variant.mrp && (
                 <span className="t-small num text-[var(--color-ink-2)] line-through">
                   {formatINR(variant.mrp)}

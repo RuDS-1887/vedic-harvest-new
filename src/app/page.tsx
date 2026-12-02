@@ -179,11 +179,11 @@ export default function Home() {
             </p>
           </header>
 
-          <Rule className="mx-auto mt-10 max-w-[28rem]" />
+          <Rule className="mx-auto mt-9 max-w-[24rem]" />
 
           <div
-            className="mt-14 grid gap-8"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 22rem), 1fr))" }}
+            className="mx-auto mt-12 grid max-w-[64rem] gap-6"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 19rem), 1fr))" }}
           >
             {products.map((p, i) => (
               <ProductPlate
@@ -196,63 +196,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========================= THE METHOD (dealt moment) ========================= */}
-      <section
-        id="method"
-        data-sequence
-        className="relative flex min-h-[100svh] items-center overflow-hidden bg-[var(--color-deep)] py-20 text-[var(--color-paper)]"
-      >
+      {/* ========================= THE METHOD ========================= */}
+      <section id="method" className="section overflow-hidden bg-[var(--color-deep)] text-[var(--color-paper)]">
         <BorderBand className="absolute inset-x-0 top-0 opacity-35" />
-        <div className="wrap grid w-full gap-12 lg:grid-cols-[18rem_1fr] lg:gap-20">
-          <div>
-            <h2 className="t-h1 mt-5">
-              Bilona, <span className="t-deva-display text-[1.1em]">बिलोना</span>
+        <div className="wrap">
+          <header className="mx-auto max-w-[42rem] text-center" data-reveal>
+            <h2 className="t-h1">
+              Bilona,{" "}
+              <span className="t-deva-display text-[1.08em] text-[var(--color-brass-2)]">
+                बिलोना
+              </span>
             </h2>
-            <p className="t-body mt-4 text-[0.98rem] text-[color-mix(in_srgb,var(--color-paper)_68%,transparent)]">
+            <p className="t-lead mx-auto mt-5 !text-[color-mix(in_srgb,var(--color-paper)_72%,transparent)]">
               Four steps, most of a day, and about thirty litres of milk. This is the part a
               separator skips.
             </p>
+          </header>
 
-            <ol className="mt-10 hidden space-y-3 lg:block">
-              {STEPS.map((s) => (
-                <li
-                  key={s.i}
-                  data-step-mark
-                  data-active="false"
-                  className="t-data flex items-center gap-3 text-[color-mix(in_srgb,var(--color-paper)_45%,transparent)] transition-colors duration-300 data-[active=true]:text-[var(--color-brass-2)]"
-                >
-                  <span className="t-deva text-[0.95rem]">{s.n}</span>
-                  <span className="h-px w-5 bg-current opacity-60" aria-hidden="true" />
-                  <span>{s.title}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="relative lg:min-h-[26rem]">
-            {STEPS.map((s, i) => (
-              <article
+          <ol className="mx-auto mt-16 grid max-w-[58rem] gap-x-14 gap-y-12 sm:grid-cols-2">
+            {STEPS.map((s) => (
+              <li
                 key={s.i}
-                data-plate
-                className={`${i === 0 ? "relative" : "relative mt-12 lg:absolute lg:inset-0 lg:mt-0"} flex flex-col justify-center`}
+                data-reveal
+                className="relative border-t border-[color-mix(in_srgb,var(--color-brass)_28%,transparent)] pt-6"
               >
-                <span
-                  aria-hidden="true"
-                  className="t-deva-display pointer-events-none select-none text-[clamp(5rem,14vw,11rem)] leading-[0.8] text-[color-mix(in_srgb,var(--color-brass)_26%,transparent)]"
-                >
-                  {s.n}
-                </span>
-                <h3 className="t-h2 mt-4 max-w-[18ch]">{s.title}</h3>
-                <p className="t-body mt-5 max-w-[46ch] text-[color-mix(in_srgb,var(--color-paper)_76%,transparent)]">
+                <div className="flex items-baseline gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="t-deva-display text-[clamp(2.4rem,4.5vw,3.5rem)] leading-none text-[color-mix(in_srgb,var(--color-brass-2)_80%,transparent)]"
+                  >
+                    {s.n}
+                  </span>
+                  <span className="t-label text-[color-mix(in_srgb,var(--color-paper)_55%,transparent)]">
+                    Step {s.i}
+                  </span>
+                </div>
+                <h3 className="t-h3 mt-4">{s.title}</h3>
+                <p className="t-body mt-3 !text-[color-mix(in_srgb,var(--color-paper)_76%,transparent)]">
                   {s.body}
                 </p>
-                <div className="mt-8 flex items-baseline gap-4 border-t border-[color-mix(in_srgb,var(--color-brass)_35%,transparent)] pt-5">
+                <div className="mt-6 flex items-baseline gap-3">
                   <span className="t-label text-[var(--color-brass-2)]">{s.stat[0]}</span>
                   <span className="t-data text-[var(--color-paper)]">{s.stat[1]}</span>
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

@@ -125,40 +125,6 @@ export default function MotionProvider() {
             gsap.from(els, { opacity: 0, y: 22, duration: 0.8, stagger: 0.08, ease: "power3.out" }),
         });
 
-        /* ---------- the dealt moment: the bilona sequence, pinned ---------- */
-        const seq = document.querySelector<HTMLElement>("[data-sequence]");
-        if (seq && window.matchMedia("(min-width: 1024px)").matches) {
-          const plates = gsap.utils.toArray<HTMLElement>("[data-plate]", seq);
-          const marks = gsap.utils.toArray<HTMLElement>("[data-step-mark]", seq);
-          if (plates.length > 1) {
-            gsap.set(plates.slice(1), { opacity: 0, yPercent: 6 });
-            if (marks[0]) marks[0].dataset.active = "true";
-            const span = () => plates.length * 480;
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: seq,
-                start: "top top",
-                end: () => "+=" + span(),
-                pin: true,
-                scrub: 0.6,
-                anticipatePin: 1,
-                onUpdate: (self) => {
-                  const i = Math.min(
-                    plates.length - 1,
-                    Math.round(self.progress * (plates.length - 1)),
-                  );
-                  marks.forEach((m, j) => (m.dataset.active = j === i ? "true" : "false"));
-                },
-              },
-            });
-            plates.forEach((plate, i) => {
-              if (i === 0) return;
-              tl.to(plates[i - 1], { opacity: 0, yPercent: -6, duration: 1, ease: "none" }, i - 1)
-                .to(plate, { opacity: 1, yPercent: 0, duration: 1, ease: "none" }, i - 1);
-            });
-          }
-        }
-
         /* ---------- header condenses past the hero ---------- */
         const header = document.querySelector<HTMLElement>("[data-header]");
         if (header)

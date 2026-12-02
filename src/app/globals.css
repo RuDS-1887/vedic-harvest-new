@@ -290,7 +290,25 @@ body {
     font-size: .73vw;
   }
 
-  /* ---------- header ---------- */
+  /* ---------- header ----------
+     The bar floats transparent over the courtyard. Where the painted
+     arch throws it into mid-tone, the dark-green nav would lose contrast,
+     so a soft paper scrim — brightest at the very top, gone by the time
+     the hero words begin — lifts the type without reading as a bar. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 220%;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-paper) 78%, transparent) 0%,
+      color-mix(in srgb, var(--color-paper) 42%, transparent) 45%,
+      transparent 100%
+    );
+  }
   .site-header__bar {
     display: flex;
     align-items: center;
@@ -490,14 +508,6 @@ body {
   html:not(.motion-off) [data-enter] .mask-line > span { transform: translateY(105%); }
   html:not(.motion-off) [data-enter] [data-hero-subject] { opacity: 0; }
 }
-@media (scripting: enabled) and (min-width: 1024px) {
-  /* Pinned plates are stacked with inset-0; only JS staggers them apart.
-     Hide every plate but the first so they never render on top of each
-     other before GSAP's gsap.set() runs. */
-  html:not(.motion-off) [data-sequence] [data-plate]:not(:first-child) { opacity: 0; }
-}
-
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-enter] .rise,
