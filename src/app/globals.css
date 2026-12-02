@@ -194,6 +194,162 @@ body {
     font-stretch: 85%;
   }
 
+  /* ---------- hero ----------------------------------------------------
+     The scene image is the composition. No wash, no overlay tint — the
+     left third of the artwork is already empty plaster, so the words sit
+     straight on it. Every measurement below is a percentage of the
+     viewport width, so the text block keeps its exact position relative
+     to the painted jars at any window size.
+     Reference frame: 1759 × 894 (ratio 1.9676).
+     -------------------------------------------------------------------- */
+  .hero { position: relative; background: var(--color-paper); }
+  .hero__frame { position: relative; }
+  .hero__img { display: block; width: 100%; height: auto; }
+
+  .hero__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    /* 200/1759 ≈ 11.4% matches the left margin of the reference design */
+    padding-inline: 11.4% 3%;
+  }
+  /* 48% of the 85.6% content box ≈ 41vw — the longest line,
+     "the traditional way.", measures 37.5vw in the reference. */
+  .hero__col { width: 100%; max-width: 48%; }
+
+  /* Every size below is pure vw on desktop — no clamp — so the words
+     hold their exact position against the painted jars at any window
+     width.  The scene scales by viewport width, and so does the type. */
+
+  /* ✦ Traditional · Traceable · Clean ✦ */
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .78vw;
+    font-family: var(--font-ui);
+    font-size: .74vw;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-stretch: 85%;
+    color: var(--color-brass);
+  }
+  .hero-eyebrow__sep {
+    color: color-mix(in srgb, var(--color-brass) 55%, transparent);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 4.2vw;
+    line-height: 1.26;
+    letter-spacing: -0.018em;
+    font-weight: 400;
+    color: var(--color-ink);
+    margin-top: 2.7vw;
+  }
+  /* True italic — the self-hosted Fraunces carries only the roman axis,
+     so this line is set in the Google-sourced italic loaded in layout. */
+  .hero-title__accent {
+    font-family: var(--font-fraunces-italic), var(--font-display);
+    font-style: italic;
+    color: var(--color-brass);
+  }
+
+  .hero-sub {
+    margin-top: 2.3vw;
+    font-family: var(--font-sans);
+    font-size: 1.19vw;
+    line-height: 1.6;
+    color: var(--color-ink-2);
+    /* 585/1759 ≈ 33.3vw — breaks after "sources," as in the reference */
+    max-width: 34vw;
+    text-wrap: pretty;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25vw;
+    margin-top: 3vw;
+  }
+  /* Hero and nav pills scale with the scene rather than sitting at the
+     fixed 48px the rest of the site uses. */
+  .btn--hero {
+    min-height: 3.13vw;
+    padding-inline: 2.5vw;
+    font-size: .74vw;
+    gap: .7vw;
+  }
+  .btn--nav {
+    min-height: 2.8vw;
+    padding-inline: 1.9vw;
+    font-size: .73vw;
+  }
+
+  /* ---------- header ---------- */
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2vw;
+    /* 165/1759 ≈ 9.4% to match the logo's left margin in the reference */
+    padding-inline: 9.4%;
+    padding-block: 1.45vw;
+  }
+  .site-header__mark { height: 1.95vw; }
+  .site-header__nav {
+    display: none;
+    align-items: center;
+    gap: 2.5vw;
+  }
+  @media (min-width: 768px) {
+    .site-header__nav { display: flex; }
+    .site-header .brand-mark { font-size: 1.48vw; }
+    .site-header .t-nav { font-size: .74vw; }
+  }
+
+  /* ---------- hero, phones ----------
+     A 1.97:1 frame is far too short to hold the words on a phone, so the
+     scene becomes a cropped band (biased right, to keep both jars in
+     view) and the words stack below it on paper.  Everything reverts to
+     rem here — vw type would be illegible at this width. */
+  @media (max-width: 767px) {
+    .hero__img {
+      height: 52vh;
+      min-height: 19rem;
+      object-fit: cover;
+      object-position: 72% center;
+    }
+    .hero__content {
+      position: static;
+      display: block;
+      padding: 2.25rem 0 3rem;
+      background: var(--color-paper);
+    }
+    .hero__col {
+      max-width: none;
+      width: var(--wrap);
+      margin-inline: auto;
+    }
+    .hero-eyebrow { font-size: .68rem; gap: .55rem; }
+    .hero-title   { font-size: clamp(2.1rem, 9vw, 3.2rem); margin-top: 1.1rem; line-height: 1.18; }
+    .hero-sub     { max-width: 42ch; font-size: 1rem; margin-top: 1rem; }
+    .hero-cta     { margin-top: 1.75rem; gap: .75rem; }
+    .btn--hero    { min-height: 48px; padding-inline: 1.5rem; font-size: .78rem; gap: .6rem; }
+
+    .site-header__bar {
+      width: var(--wrap);
+      margin-inline: auto;
+      padding-inline: 0;
+      padding-block: .9rem;
+    }
+    .site-header__mark { height: 1.5rem; }
+  }
+
   /* ---------- layout ---------- */
   .wrap { width: var(--wrap); margin-inline: auto; }
   .section { padding-block: clamp(4.5rem, 9vw, 8rem); position: relative; }
@@ -317,8 +473,17 @@ body {
 
 /* ---------- entrance primitives ----------
    The pre-state only exists when JS is present AND has not yet given up.
-   Without JS, or if the motion layer fails, everything is simply visible.    */
-.mask-line { overflow: hidden; display: block; }
+   Without JS, or if the motion layer fails, everything is simply visible.
+   `padding-bottom` + negative `margin-bottom` extends the clip window
+   below the baseline so descenders (g, y, j, p, q) are not shaved off
+   by the overflow:hidden that drives the mask-reveal, while keeping the
+   next line's visual position unchanged. */
+.mask-line {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
 .mask-line > span { display: block; }
 @media (scripting: enabled) {
   html:not(.motion-off) [data-enter] .rise { opacity: 0; }

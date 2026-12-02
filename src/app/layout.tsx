@@ -6,6 +6,7 @@ import {
   Anek_Latin,
   Anek_Gujarati,
   Farsan,
+  Fraunces,
 } from "next/font/google";
 import StructuredData from "@/components/structured-data";
 import "./globals.css";
@@ -61,6 +62,17 @@ const farsan = Farsan({
   variable: "--font-farsan",
 });
 
+// True italic for the hero's second headline line. The self-hosted
+// Fraunces in globals.css carries only the roman axis, so without this
+// the browser would synthesise the slant and lose the italic letterforms.
+const frauncesItalic = Fraunces({
+  weight: "variable",
+  style: "italic",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fraunces-italic",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://vedicharvest.in"),
   title: {
@@ -86,6 +98,7 @@ const fontVars = [
   anekLatin.variable,
   anekGujarati.variable,
   farsan.variable,
+  frauncesItalic.variable,
 ].join(" ");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

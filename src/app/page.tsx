@@ -1,10 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mehrab, MehrabClip, Rule, BorderBand, Lotus } from "@/components/ornament";
+import { Rule, BorderBand, Lotus } from "@/components/ornament";
 import ProductPlate from "@/components/product-plate";
 import Faq from "@/components/faq";
 import { getProducts, getBundles, formatINR } from "@/lib/commerce";
 import { BUSINESS, DELIVERY_CITIES } from "@/lib/products";
+
+/** A four-petal rosette with a saffron bead at the centre; the floret
+ *  that bookends the hero eyebrow line.  Drawn by hand so it stays
+ *  crisp at any size and inherits the brass colour from the parent. */
+function HeroFloret() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      aria-hidden="true"
+      className="shrink-0 text-[var(--color-brass)]"
+    >
+      <g transform="translate(12 12)" fill="currentColor">
+        {[0, 90, 180, 270].map((deg) => (
+          <path
+            key={deg}
+            transform={`rotate(${deg})`}
+            d="M0 -9.5 C 3.1 -6.4 4.6 -4.3 4.6 -1.8 C 4.6 .7 3.1 2.8 0 6 C -3.1 2.8 -4.6 .7 -4.6 -1.8 C -4.6 -4.3 -3.1 -6.4 0 -9.5 Z"
+          />
+        ))}
+        <circle r="1.55" fill="var(--color-saffron)" />
+      </g>
+    </svg>
+  );
+}
 
 const GUARANTEES = [
   { k: "Lab tested", v: "Every honey batch" },
@@ -47,11 +73,9 @@ const STEPS = [
 export default function Home() {
   // The catalogue is the only source of truth (src/lib/products.ts).
   // Everything on this page scales as the catalogue grows past the
-  // MVP of two jars — only `heroProduct` is picked explicitly, so that
-  // the mehrab-clipped hero image stays deterministic.
+  // MVP of two jars.
   const products = getProducts();
   const bundles = getBundles();
-  const heroProduct = products[0];
   // Named refs for the Why / Story sections while the line-up is small.
   const ghee = products.find((p) => p.slug.includes("ghee")) ?? products[0];
   const honey = products.find((p) => p.slug.includes("honey")) ?? products[1];
@@ -59,60 +83,71 @@ export default function Home() {
   return (
     <>
       {/* ========================= HERO ========================= */}
-      <section data-enter className="relative overflow-hidden bg-[var(--color-paper)]">
-        <div className="wrap grid items-center gap-10 pt-10 pb-16 md:min-h-[calc(100svh-5.5rem)] md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:pt-0 md:pb-0">
-          {/* words */}
-          <div className="order-2 md:order-1">
-            <h1 className="t-display mt-6">
-              <span className="mask-line">
-                <span>Ghee churned</span>
-              </span>
-              <span className="mask-line">
-                <span>the long way.</span>
-              </span>
-              <span className="mask-line text-[var(--color-brass)]">
-                <span>Honey never heated.</span>
-              </span>
-            </h1>
+      {/* The courtyard scene carries the whole composition — painted
+          mehrab, stone table, both jars, Pichwai vine. It is shown at
+          its true 1759×894 ratio on desktop so nothing is ever cropped,
+          and the words sit on the empty plaster at the left. */}
+      <section data-enter className="hero">
+        <div className="hero__frame">
+          <Image
+            src="/hero/courtyard-jars.png"
+            alt="Vedic Harvest A2 Desi Cow Ghee and Tulsi Honey on a stone ledge in a sunlit courtyard"
+            width={1759}
+            height={894}
+            priority
+            sizes="100vw"
+            className="hero__img"
+          />
 
-            <p className="t-lead rise mt-7">
-              Bilona A2 Gir cow ghee and raw Tulsi honey, made in small batches and delivered free
-              across the Charotar belt.
-            </p>
+          <div className="hero__content">
+            <div className="hero__col">
+              <p className="hero-eyebrow rise">
+                <HeroFloret />
+                <span>Traditional</span>
+                <span className="hero-eyebrow__sep" aria-hidden="true">·</span>
+                <span>Traceable</span>
+                <span className="hero-eyebrow__sep" aria-hidden="true">·</span>
+                <span>Clean</span>
+                <HeroFloret />
+              </p>
 
-            <div className="rise mt-9 flex flex-wrap gap-3">
-              <Link href="#products" className="btn">
-                See the jars
-              </Link>
-              <Link href="#method" className="btn btn--ghost">
-                How it is made
-              </Link>
-            </div>
-          </div>
+              <h1 className="hero-title">
+                <span className="mask-line">
+                  <span>Indian goodness,</span>
+                </span>
+                <span className="mask-line hero-title__accent">
+                  <span>the traditional way.</span>
+                </span>
+              </h1>
 
-          {/* subject: the jar seen through the mehrab */}
-          <div className="order-1 md:order-2">
-            <MehrabClip />
-            <div className="relative mx-auto aspect-[400/470] w-full max-w-[27rem]">
-              <div
-                data-hero-subject
-                className="absolute inset-0 [clip-path:url(#mehrab-clip)]"
-              >
-                <Image
-                  src={heroProduct.image}
-                  alt={heroProduct.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 900px) 86vw, 34vw"
-                  className="object-cover object-[center_42%]"
-                />
+              <p className="hero-sub rise">
+                Pure, small-batch essentials from trusted Indian sources,
+                made the way our traditions intended.
+              </p>
+
+              <div className="hero-cta rise">
+                <Link href="#products" className="btn btn--hero">
+                  Explore Products
+                  <svg
+                    viewBox="0 0 17 10"
+                    width="17"
+                    height="10"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M0 5 H15 M11 1 L15 5 L11 9"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+                <Link href="#method" className="btn btn--ghost btn--hero">
+                  Our Method
+                </Link>
               </div>
-              <Mehrab drawn className="absolute inset-0 h-full w-full" />
-            </div>
-            {/* the arch stands on a line rather than ending in mid-air */}
-            <div className="mx-auto w-[80%] max-w-[21.6rem]">
-              <span className="o-rule block h-px w-full origin-center bg-[var(--color-brass)] opacity-70" />
-              <BorderBand className="mt-2.5 opacity-55" />
             </div>
           </div>
         </div>
