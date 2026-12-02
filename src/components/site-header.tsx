@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { DELIVERY_CITIES, BUSINESS } from "@/lib/products";
 
 const NAV = [
   { href: "/#products", label: "Shop" },
@@ -17,22 +16,6 @@ export default function SiteHeader() {
 
   return (
     <header data-header data-stuck="false" className="group/h sticky top-0 z-50">
-      {/* delivery bar */}
-      <div className="bg-[var(--color-deep)] text-[var(--color-paper)]">
-        <div className="wrap flex h-9 items-center justify-between gap-4">
-          <p className="t-data truncate text-[0.68rem] opacity-90">
-            <span className="sm:hidden">Free delivery · {DELIVERY_CITIES.length} towns</span>
-            <span className="hidden sm:inline">Free delivery · {DELIVERY_CITIES.join(" · ")}</span>
-          </p>
-          <a
-            href={`tel:${BUSINESS.phoneHref}`}
-            className="t-data link-draw hidden text-[0.68rem] opacity-90 sm:block"
-          >
-            {BUSINESS.phone}
-          </a>
-        </div>
-      </div>
-
       <div className="border-b border-[var(--rule)] bg-[color-mix(in_srgb,var(--color-paper)_92%,transparent)] backdrop-blur-[6px] transition-colors duration-300 group-data-[stuck=true]/h:bg-[color-mix(in_srgb,var(--color-paper)_97%,transparent)]">
         <div className="wrap flex items-center justify-between gap-6 py-3">
           <Link href="/" className="-my-1 flex shrink-0 items-center gap-2.5 py-2.5" aria-label="Vedic Harvest, home">
@@ -44,14 +27,12 @@ export default function SiteHeader() {
               priority
               className="h-6 w-auto"
             />
-            <span className="t-h3 leading-none tracking-[-0.01em] text-[var(--color-ink)]">
-              Vedic Harvest
-            </span>
+            <span className="brand-mark">Vedic Harvest</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="link-draw t-small font-medium">
+              <Link key={item.href} href={item.href} className="link-draw t-nav">
                 {item.label}
               </Link>
             ))}

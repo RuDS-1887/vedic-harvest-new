@@ -11,7 +11,7 @@ Marketing and shop site for Vedic Harvest (OPC) Private Limited: A2 Desi Gir Cow
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3001
 npm run build   # static export, no server needed at runtime
 npm start
 ```

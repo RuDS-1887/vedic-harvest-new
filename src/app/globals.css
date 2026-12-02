@@ -53,10 +53,18 @@
   --color-saffron:  #E09A12;
   --color-deep:     #0E2213;
 
-  --font-display: 'Fraunces VH', 'Iowan Old Style', Georgia, serif;
-  --font-sans:    'Hanken VH', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono:    'JetBrains VH', ui-monospace, monospace;
-  --font-deva:    'Tiro Deva VH', 'Noto Serif Devanagari', serif;
+  --font-display:      'Fraunces VH', 'Iowan Old Style', Georgia, serif;
+  --font-sans:         'Hanken VH', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:         'JetBrains VH', ui-monospace, monospace;
+  /* Hindi (Devanagari) stack */
+  --font-deva:         var(--font-anek-deva), 'Tiro Deva VH', 'Noto Serif Devanagari', serif;
+  --font-deva-display: var(--font-yatra), var(--font-anek-deva), serif;
+  --font-deva-calli:   var(--font-tillana), var(--font-anek-deva), serif;
+  /* Latin companion for nav / buttons / UI labels */
+  --font-ui:           var(--font-anek), 'Hanken VH', 'Helvetica Neue', Arial, sans-serif;
+  /* Gujarati stack */
+  --font-guj:          var(--font-anek-guj), serif;
+  --font-guj-calli:    var(--font-farsan), var(--font-anek-guj), serif;
 
   --ease-out-soft: cubic-bezier(.16, 1, .3, 1);
   --ease-move:     cubic-bezier(.4, 0, .2, 1);
@@ -143,12 +151,13 @@ body {
   .t-lead  { font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.55; max-width: 58ch; color: var(--color-ink-2); text-wrap: pretty; }
   .t-small { font-size: .875rem; line-height: 1.55; }
   .t-label {
-    font-family: var(--font-sans);
-    font-size: .72rem;
+    font-family: var(--font-ui);
+    font-size: .74rem;
     line-height: 1.4;
-    letter-spacing: .15em;
+    letter-spacing: .16em;
     text-transform: uppercase;
     font-weight: 600;
+    font-stretch: 85%;
   }
   .t-data {
     font-family: var(--font-mono);
@@ -156,8 +165,34 @@ body {
     letter-spacing: .02em;
     font-variant-numeric: tabular-nums;
   }
-  .t-deva { font-family: var(--font-deva); font-weight: 400; }
-  .num    { font-variant-numeric: tabular-nums; }
+  /* Hindi / Devanagari utility classes */
+  .t-deva         { font-family: var(--font-deva);         font-weight: 500; }
+  .t-deva-display { font-family: var(--font-deva-display); font-weight: 400; letter-spacing: -0.005em; }
+  .t-deva-calli   { font-family: var(--font-deva-calli);   font-weight: 600; letter-spacing: -0.01em; }
+  /* Gujarati utility classes */
+  .t-guj          { font-family: var(--font-guj);          font-weight: 500; }
+  .t-guj-calli    { font-family: var(--font-guj-calli);    font-weight: 400; }
+  .num            { font-variant-numeric: tabular-nums; }
+
+  /* Wordmark — Yatra One carries a stamped, Indian-crafted character
+     that works on Latin as well as Devanagari. */
+  .brand-mark {
+    font-family: var(--font-deva-display);
+    font-size: 1.22rem;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    color: var(--color-ink);
+  }
+  /* Nav links — Anek Latin, condensed-ish, uppercase */
+  .t-nav {
+    font-family: var(--font-ui);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-stretch: 85%;
+  }
 
   /* ---------- layout ---------- */
   .wrap { width: var(--wrap); margin-inline: auto; }
@@ -165,25 +200,74 @@ body {
   /* anchor links must not land under the sticky header */
   section[id] { scroll-margin-top: 6rem; }
 
-  /* ---------- buttons ---------- */
+  /* ---------- buttons: pill, with a colour sweep that wipes left→right ----------
+     Mechanics:
+       · `isolation: isolate` opens a stacking context on .btn so the
+         `::before` layer can sit at z-index: -1 — BEHIND the text that
+         lives in normal flow inside the button, but ABOVE the button's
+         own painted background.
+       · The sweep starts off-canvas at translateX(-101%) and slides to
+         0 on hover, filling the pill from left to right.
+       · Only `transform`, `color` and `border-color` animate — never
+         the sweep's background-color, so compositing stays cheap on
+         mid-range Android (per DESIGN.md / README). */
   .btn {
     --btn-bg: var(--color-ink);
     --btn-fg: var(--color-paper);
+    --btn-sweep: var(--color-deep);
+    --btn-sweep-fg: var(--color-paper);
     display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-    min-height: 48px; padding-inline: 1.6rem;
+    min-height: 48px; padding-inline: 1.75rem;
     background: var(--btn-bg); color: var(--btn-fg);
-    font-size: .9rem; font-weight: 600; letter-spacing: .02em;
+    font-family: var(--font-ui);
+    font-size: .78rem; font-weight: 600; letter-spacing: .10em;
+    text-transform: uppercase;
+    font-stretch: 90%;
     border: 1px solid var(--btn-bg);
-    border-radius: 2px;
+    border-radius: 999px;
     cursor: pointer; position: relative; isolation: isolate;
-    transition: transform 160ms var(--ease-out-soft), background-color 180ms var(--ease-move), color 180ms var(--ease-move), border-color 180ms var(--ease-move);
+    overflow: hidden;
+    transition:
+      transform 220ms var(--ease-out-soft),
+      color 220ms var(--ease-move),
+      border-color 220ms var(--ease-move);
+    will-change: transform;
   }
-  .btn:hover  { transform: translateY(-2px); background: var(--color-deep); border-color: var(--color-deep); }
-  .btn:active { transform: translateY(0) scale(.975); transition-duration: 90ms; }
-  .btn--ghost { --btn-bg: transparent; --btn-fg: var(--color-ink); border-color: var(--rule); }
-  .btn--ghost:hover { background: var(--color-paper-3); border-color: var(--color-brass); color: var(--color-ink); transform: translateY(-2px); }
-  .btn--brass { --btn-bg: var(--color-brass); --btn-fg: #fff; }
-  .btn--brass:hover { background: #956E2E; border-color: #956E2E; }
+  .btn::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: var(--btn-sweep);
+    transform: translateX(-101%);
+    transition: transform 440ms var(--ease-move);
+    z-index: -1;
+  }
+  .btn:hover,
+  .btn:focus-visible          { transform: translateY(-1px); color: var(--btn-sweep-fg); border-color: var(--btn-sweep); }
+  .btn:hover::before,
+  .btn:focus-visible::before  { transform: translateX(0); }
+  .btn:active                 { transform: translateY(0) scale(.98); transition-duration: 110ms; }
+
+  .btn--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-ink);
+    --btn-sweep: var(--color-ink);
+    --btn-sweep-fg: var(--color-paper);
+    border-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+  .btn--brass {
+    --btn-bg: var(--color-brass);
+    --btn-fg: #fff;
+    --btn-sweep: var(--color-deep);
+    --btn-sweep-fg: var(--color-paper);
+  }
+
+  /* Reduced motion: no sweep, no lift — colour change only, done quickly. */
+  @media (prefers-reduced-motion: reduce) {
+    .btn::before { transition: none; transform: translateX(0); opacity: 0; }
+    .btn:hover::before,
+    .btn:focus-visible::before { opacity: 1; }
+    .btn:hover, .btn:focus-visible { transform: none; }
+  }
 
   /* ---------- links ---------- */
   .link-draw {

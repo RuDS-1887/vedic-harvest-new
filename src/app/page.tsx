@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mehrab, MehrabClip, Rule, BorderBand, Eyebrow, Lotus } from "@/components/ornament";
+import { Mehrab, MehrabClip, Rule, BorderBand, Lotus } from "@/components/ornament";
 import ProductPlate from "@/components/product-plate";
 import Faq from "@/components/faq";
 import { getProducts, getBundles, formatINR } from "@/lib/commerce";
@@ -45,10 +45,16 @@ const STEPS = [
 ];
 
 export default function Home() {
+  // The catalogue is the only source of truth (src/lib/products.ts).
+  // Everything on this page scales as the catalogue grows past the
+  // MVP of two jars — only `heroProduct` is picked explicitly, so that
+  // the mehrab-clipped hero image stays deterministic.
   const products = getProducts();
   const bundles = getBundles();
-  const ghee = products[0];
-  const honey = products[1];
+  const heroProduct = products[0];
+  // Named refs for the Why / Story sections while the line-up is small.
+  const ghee = products.find((p) => p.slug.includes("ghee")) ?? products[0];
+  const honey = products.find((p) => p.slug.includes("honey")) ?? products[1];
 
   return (
     <>
@@ -57,10 +63,6 @@ export default function Home() {
         <div className="wrap grid items-center gap-10 pt-10 pb-16 md:min-h-[calc(100svh-5.5rem)] md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:pt-0 md:pb-0">
           {/* words */}
           <div className="order-2 md:order-1">
-            <div className="rise">
-              <Eyebrow index="०१">Narsanda, Gujarat</Eyebrow>
-            </div>
-
             <h1 className="t-display mt-6">
               <span className="mask-line">
                 <span>Ghee churned</span>
@@ -80,23 +82,12 @@ export default function Home() {
 
             <div className="rise mt-9 flex flex-wrap gap-3">
               <Link href="#products" className="btn">
-                See both jars
+                See the jars
               </Link>
               <Link href="#method" className="btn btn--ghost">
                 How it is made
               </Link>
             </div>
-
-            <dl className="rise mt-12 grid max-w-[30rem] grid-cols-2 gap-x-8 gap-y-5 border-t border-[var(--rule)] pt-7">
-              <div>
-                <dt className="t-label text-[var(--color-brass)]">Milk per jar</dt>
-                <dd className="t-h3 num mt-1.5">≈ 30 litres</dd>
-              </div>
-              <div>
-                <dt className="t-label text-[var(--color-brass)]">Honey testing</dt>
-                <dd className="t-h3 mt-1.5">Every batch</dd>
-              </div>
-            </dl>
           </div>
 
           {/* subject: the jar seen through the mehrab */}
@@ -108,8 +99,8 @@ export default function Home() {
                 className="absolute inset-0 [clip-path:url(#mehrab-clip)]"
               >
                 <Image
-                  src={ghee.image}
-                  alt={ghee.alt}
+                  src={heroProduct.image}
+                  alt={heroProduct.alt}
                   fill
                   priority
                   sizes="(max-width: 900px) 86vw, 34vw"
@@ -146,21 +137,26 @@ export default function Home() {
       <section id="products" className="section">
         <div className="wrap">
           <header className="mx-auto max-w-[46rem] text-center" data-reveal>
-            <Eyebrow index="०२" className="justify-center">
-              The Collection
-            </Eyebrow>
-            <h2 className="t-h1 mt-5">Two jars. Both made the slow way.</h2>
+            <h2 className="t-h1 mt-5">The jars. Made the slow way.</h2>
             <p className="t-lead mx-auto mt-4">
-              We are starting with the two things worth getting right first, and the two most
-              adulterated foods on an Indian shelf.
+              We are starting with the things worth getting right first — the two most adulterated
+              foods on an Indian shelf. More harvests, in time.
             </p>
           </header>
 
           <Rule className="mx-auto mt-10 max-w-[28rem]" />
 
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
-            <ProductPlate product={ghee} plate="PLATE 01" />
-            <ProductPlate product={honey} plate="PLATE 02" />
+          <div
+            className="mt-14 grid gap-8"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 22rem), 1fr))" }}
+          >
+            {products.map((p, i) => (
+              <ProductPlate
+                key={p.slug}
+                product={p}
+                plate={`PLATE ${String(i + 1).padStart(2, "0")}`}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -174,11 +170,8 @@ export default function Home() {
         <BorderBand className="absolute inset-x-0 top-0 opacity-35" />
         <div className="wrap grid w-full gap-12 lg:grid-cols-[18rem_1fr] lg:gap-20">
           <div>
-            <Eyebrow index="०३" className="!text-[var(--color-brass-2)]">
-              The Method
-            </Eyebrow>
             <h2 className="t-h1 mt-5">
-              Bilona, <span className="t-deva">बिलोना</span>
+              Bilona, <span className="t-deva-display text-[1.1em]">बिलोना</span>
             </h2>
             <p className="t-body mt-4 text-[0.98rem] text-[color-mix(in_srgb,var(--color-paper)_68%,transparent)]">
               Four steps, most of a day, and about thirty litres of milk. This is the part a
@@ -210,7 +203,7 @@ export default function Home() {
               >
                 <span
                   aria-hidden="true"
-                  className="t-deva pointer-events-none select-none text-[clamp(5rem,14vw,11rem)] leading-[0.8] text-[color-mix(in_srgb,var(--color-brass)_26%,transparent)]"
+                  className="t-deva-display pointer-events-none select-none text-[clamp(5rem,14vw,11rem)] leading-[0.8] text-[color-mix(in_srgb,var(--color-brass)_26%,transparent)]"
                 >
                   {s.n}
                 </span>
@@ -232,7 +225,6 @@ export default function Home() {
       <section id="why" className="section bg-[var(--color-paper)]">
         <div className="wrap">
           <header className="max-w-[46rem]" data-reveal>
-            <Eyebrow index="०४">Why It Matters</Eyebrow>
             <h2 className="t-h1 mt-5">
               What you are actually buying, and what most people are sold instead.
             </h2>
@@ -269,7 +261,6 @@ export default function Home() {
       <section id="proof" className="section bg-[var(--color-paper-2)]">
         <div className="wrap">
           <header className="max-w-[44rem]" data-reveal>
-            <Eyebrow index="०५">Purity</Eyebrow>
             <h2 className="t-h1 mt-5">Every claim on the jar, with the evidence beside it.</h2>
             <p className="t-lead mt-4">
               Anyone can print the word pure. These are the numbers you can check, and the ones we
@@ -277,12 +268,15 @@ export default function Home() {
             </p>
           </header>
 
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
-            {[ghee, honey].map((p) => (
+          <div
+            className="mt-14 grid gap-8"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 22rem), 1fr))" }}
+          >
+            {products.map((p) => (
               <div key={p.slug} className="plate p-7 md:p-9" data-reveal>
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="t-h3">{p.name}</h3>
-                  <span className="t-deva text-[var(--color-brass)]">{p.devanagari}</span>
+                  <span className="t-deva-display text-[1.3rem] text-[var(--color-brass)]">{p.devanagari}</span>
                 </div>
                 <dl className="mt-6 space-y-2.5">
                   {p.specs.map((s) => (
@@ -325,15 +319,17 @@ export default function Home() {
               </div>
               <figcaption className="t-data mt-4 flex items-center justify-between text-[var(--color-brass)]">
                 <span>From the ghee label</span>
-                <span className="t-deva">गिर गाय</span>
+                <span className="t-deva-display text-[1.3rem]">गिर गाय</span>
               </figcaption>
               <BorderBand className="mt-4 opacity-70" />
             </figure>
           </div>
 
           <div data-reveal>
-            <Eyebrow index="०६">Our Story</Eyebrow>
-            <h2 className="t-h1 mt-5">Made in the milk country that taught India to cooperate.</h2>
+            <p className="t-guj-calli text-[1.5rem] leading-none text-[var(--color-brass)]">
+              નરસંડા, ગુજરાત
+            </p>
+            <h2 className="t-h1 mt-3">Made in the milk country that taught India to cooperate.</h2>
             <div className="t-body mt-6 space-y-4 text-[var(--color-ink-2)]">
               <p>
                 Narsanda sits in the Charotar belt, the stretch of Gujarat between Nadiad and Anand
@@ -350,19 +346,7 @@ export default function Home() {
                 So we kept the herd small, kept the churn, kept the testing, and started by selling
                 to the four towns we can drive to.
               </p>
-            </div>
-
-            <dl className="mt-9 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-[var(--rule)] pt-7">
-              <div>
-                <dt className="t-label text-[var(--color-brass)]">Made in</dt>
-                <dd className="t-h3 mt-1.5">Narsanda, Gujarat</dd>
-              </div>
-              <div>
-                <dt className="t-label text-[var(--color-brass)]">Delivering to</dt>
-                <dd className="t-h3 mt-1.5">{DELIVERY_CITIES.length} towns</dd>
-              </div>
-            </dl>
-          </div>
+            </div>          </div>
         </div>
       </section>
 
@@ -370,16 +354,18 @@ export default function Home() {
       <section className="section bg-[var(--color-paper-2)]">
         <div className="wrap">
           <header className="max-w-[42rem]" data-reveal>
-            <Eyebrow index="०७">Together</Eyebrow>
-            <h2 className="t-h1 mt-5">Both jars, for less than both jars.</h2>
+            <h2 className="t-h1 mt-5">Together, for less.</h2>
           </header>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          <div
+            className="mt-12 grid gap-8"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 22rem), 1fr))" }}
+          >
             {bundles.map((b) => (
               <div key={b.id} className="plate flex flex-col p-7 md:p-9" data-reveal>
                 <div className="flex items-start justify-between gap-6">
                   <div>
-                    <p className="t-deva text-[1.05rem] leading-none text-[var(--color-brass)]">
+                    <p className="t-deva-display text-[1.35rem] leading-none text-[var(--color-brass)]">
                       {b.devanagari}
                     </p>
                     <h3 className="t-h2 mt-2">{b.name}</h3>
@@ -426,7 +412,6 @@ export default function Home() {
       <section id="questions" className="section bg-[var(--color-paper)]">
         <div className="wrap grid gap-12 lg:grid-cols-[20rem_1fr] lg:gap-20">
           <header data-reveal>
-            <Eyebrow index="०८">Questions</Eyebrow>
             <h2 className="t-h1 mt-5">Ask the awkward ones.</h2>
             <p className="t-body mt-4 text-[var(--color-ink-2)]">
               If the answer is not here, call us. Someone who actually makes it will pick up.
@@ -445,7 +430,9 @@ export default function Home() {
       <section className="relative overflow-hidden bg-[var(--color-deep)] py-20 text-center text-[var(--color-paper)] md:py-24">
         <BorderBand className="absolute inset-x-0 top-0 opacity-35" />
         <div className="wrap">
-          <p className="t-deva text-[1.15rem] text-[var(--color-brass-2)]">शुद्धता में निहित</p>
+          <p className="t-deva-calli text-[clamp(2rem,4vw,3rem)] leading-[1.05] text-[var(--color-brass-2)]">
+            शुद्धता में निहित
+          </p>
           <h2 className="t-h1 mx-auto mt-5 max-w-[20ch]">{BUSINESS.tagline}</h2>
           <Rule className="mx-auto mt-8 max-w-[22rem] opacity-60" />
           <p className="t-lead mx-auto mt-8 !text-[color-mix(in_srgb,var(--color-paper)_72%,transparent)]">

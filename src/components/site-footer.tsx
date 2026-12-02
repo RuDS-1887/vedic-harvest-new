@@ -11,10 +11,13 @@ export default function SiteFooter() {
         <div>
           <div className="flex items-center gap-2.5">
             <Image src="/brand/mark.webp" alt="" width={44} height={25} className="h-6 w-auto" />
-            <span className="t-h3 leading-none">Vedic Harvest</span>
+            <span className="brand-mark !text-[var(--color-paper)]">Vedic Harvest</span>
           </div>
           <p className="t-body mt-4 max-w-[34ch] text-[0.95rem] text-[color-mix(in_srgb,var(--color-paper)_72%,transparent)]">
             {BUSINESS.tagline}. Made in small batches in Narsanda, Gujarat.
+          </p>
+          <p className="t-guj-calli mt-5 text-[1.4rem] leading-none text-[var(--color-brass-2)]">
+            નરસંડા થી, પ્રેમ સાથે
           </p>
           <p className="t-data mt-6 text-[color-mix(in_srgb,var(--color-brass-2)_90%,transparent)]">
             FSSAI Lic. No. {BUSINESS.fssai}

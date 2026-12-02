@@ -1,4 +1,12 @@
 import type { Metadata } from "next";
+import {
+  Yatra_One,
+  Tillana,
+  Anek_Devanagari,
+  Anek_Latin,
+  Anek_Gujarati,
+  Farsan,
+} from "next/font/google";
 import StructuredData from "@/components/structured-data";
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
@@ -6,6 +14,52 @@ import SiteFooter from "@/components/site-footer";
 import MotionProvider from "@/components/motion-provider";
 import { BUSINESS } from "@/lib/products";
 
+// ------- Devanagari + Gujarati faces --------------------------------
+// All OFL, self-hosted by next/font. The Latin subset is loaded with
+// each so English text inside a Devanagari/Gujarati element still looks
+// typographically consistent.
+const yatraOne = Yatra_One({
+  weight: "400",
+  subsets: ["devanagari", "latin"],
+  display: "swap",
+  variable: "--font-yatra",
+});
+
+const tillana = Tillana({
+  weight: ["400", "600", "700"],
+  subsets: ["devanagari", "latin"],
+  display: "swap",
+  variable: "--font-tillana",
+});
+
+// Body / UI face for Devanagari.
+const anekDeva = Anek_Devanagari({
+  subsets: ["devanagari", "latin"],
+  display: "swap",
+  variable: "--font-anek-deva",
+  axes: ["wdth"],
+});
+
+// Latin companion for Anek — used for nav, buttons and condensed UI labels.
+const anekLatin = Anek_Latin({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-anek",
+  axes: ["wdth"],
+});
+
+const anekGujarati = Anek_Gujarati({
+  subsets: ["gujarati", "latin"],
+  display: "swap",
+  variable: "--font-anek-guj",
+});
+
+const farsan = Farsan({
+  weight: "400",
+  subsets: ["gujarati", "latin"],
+  display: "swap",
+  variable: "--font-farsan",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vedicharvest.in"),
@@ -14,7 +68,7 @@ export const metadata: Metadata = {
     template: "%s · Vedic Harvest",
   },
   description:
-    "Bilona-churned A2 Gir cow ghee and raw, lab-tested Tulsi honey, made in Narsanda, Gujarat. Free delivery in Nadiad, Anand, V. V. Nagar and Vadodara.",
+    "Bilona-churned A2 Gir cow ghee and raw, lab-tested Tulsi honey, made in Narsanda, Gujarat.",
   openGraph: {
     title: "Vedic Harvest — A2 Gir Cow Ghee & Raw Tulsi Honey",
     description:
@@ -24,6 +78,15 @@ export const metadata: Metadata = {
   },
   other: { "theme-color": "#FAF5EA" },
 };
+
+const fontVars = [
+  yatraOne.variable,
+  tillana.variable,
+  anekDeva.variable,
+  anekLatin.variable,
+  anekGujarati.variable,
+  farsan.variable,
+].join(" ");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
@@ -44,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning className={fontVars}>
       <head>
         <link
           rel="preload"

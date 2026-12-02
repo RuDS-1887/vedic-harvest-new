@@ -34,7 +34,7 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
       </div>
 
       <div className="flex flex-1 flex-col p-6 md:p-7">
-        <p className="t-deva text-[1.05rem] leading-none text-[var(--color-brass)]">
+        <p className="t-deva-display text-[1.35rem] leading-none text-[var(--color-brass)]">
           {product.devanagari}
         </p>
         <h3 className="t-h2 mt-2">{product.name}</h3>
