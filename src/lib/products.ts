@@ -51,7 +51,7 @@ export const products: Product[] = [
     subtitle: "Bilona churned from Gir cow milk",
     devanagari: "देसी गाय का घी",
     summary:
-      "Hand-churned the long way from the milk of Gir cows, in small batches, in Narsanda.",
+      "Hand-churned in small batches from Gir cow milk.",
     story: [
       "Most ghee sold in India is made by spinning cream in a separator and boiling it. It is faster, it is cheaper, and it is not what your grandmother made.",
       "Ours is bilona. The milk is set to curd, the curd is churned to butter, and only then is the butter simmered to ghee. It takes roughly thirty litres of milk to fill one jar, and it takes most of a day.",
@@ -97,7 +97,7 @@ export const products: Product[] = [
     subtitle: "Raw · Natural · Lab tested",
     devanagari: "तुलसी शहद",
     summary:
-      "Raw tulsi honey, unheated and unfiltered beyond straining, with the lab report to prove it.",
+      "Raw tulsi honey, strained only.",
     story: [
       "In 2020 a national study found that most of the honey on Indian shelves had been cut with sugar syrup, and that it passed the standard tests anyway. The industry has not fully recovered its name, and it should not have.",
       "Ours is raw. It is strained, never heated, never blended with syrup, and never thinned. What goes in the jar is what came out of the comb.",
@@ -171,6 +171,87 @@ export const bundles: Bundle[] = [
     price: 2400,
     saving: 100,
     note: "For a household that goes through both.",
+  },
+];
+
+/**
+ * "demo" renders the sample feedback below with a visible "Sample feedback"
+ * label so it is never mistaken for real customer reviews. Switch to "live"
+ * only once `reviews` holds genuine, consented customer feedback.
+ */
+export const REVIEWS_MODE: "demo" | "live" = "demo";
+
+export type Review = {
+  name: string;
+  place: string;
+  /** 1–5. */
+  rating: number;
+  body: string;
+  product: "Ghee" | "Honey" | "Both";
+};
+
+/**
+ * DEMO seed only. These are illustrative, not real customer reviews. They
+ * exist so the marquee can be designed and judged with realistic content
+ * while REVIEWS_MODE === "demo" shows a "Sample feedback" label. Replace the
+ * whole array with genuine, consented reviews and set REVIEWS_MODE to "live".
+ */
+export const reviews: Review[] = [
+  {
+    name: "Hiral Patel",
+    place: "Nadiad",
+    rating: 5,
+    body: "The ghee set grainy in the jar, exactly like my grandmother's. You can smell it the moment the lid comes off. This is the real bilona thing.",
+    product: "Ghee",
+  },
+  {
+    name: "Mitesh Desai",
+    place: "Anand",
+    rating: 5,
+    body: "The honey crystallised in the cold and I almost sent it back, then learnt that is how raw honey behaves. Warmed the jar in water and it was perfect. Lovely tulsi finish.",
+    product: "Honey",
+  },
+  {
+    name: "Ananya Shah",
+    place: "V. V. Nagar",
+    rating: 5,
+    body: "I asked for the lab report before ordering and they actually sent it across. That settled it for me. Both jars are honest, no excuses.",
+    product: "Both",
+  },
+  {
+    name: "Rajesh Trivedi",
+    place: "Vadodara",
+    rating: 4,
+    body: "Paid cash on delivery, no fuss at all. The ghee is darker and far nuttier than the tin I used to buy from the shop.",
+    product: "Ghee",
+  },
+  {
+    name: "Nisha Mehta",
+    place: "Nadiad",
+    rating: 5,
+    body: "Delivered to my door in Nadiad the very next day. The honey is thick and raw, not the thin syrup that passes for honey in the market.",
+    product: "Honey",
+  },
+  {
+    name: "Kavan Joshi",
+    place: "Anand",
+    rating: 5,
+    body: "One spoon into hot dal and the whole kitchen smelled of it. The grain in the ghee is the proof that it was churned the slow way.",
+    product: "Ghee",
+  },
+  {
+    name: "Foram Patel",
+    place: "V. V. Nagar",
+    rating: 5,
+    body: "Ordered both on COD and they reached me locally within two days. The honey lab report was tucked into the box as well. Very reassuring.",
+    product: "Both",
+  },
+  {
+    name: "Snehal Rana",
+    place: "Vadodara",
+    rating: 4,
+    body: "After a month the honey turned solid and grainy. I stood the jar in warm water and it loosened right up. Good raw honey is supposed to do this.",
+    product: "Honey",
   },
 ];
 

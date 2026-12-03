@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Rule, BorderBand, Lotus } from "@/components/ornament";
 import ProductPlate from "@/components/product-plate";
+import Reviews from "@/components/reviews";
 import Faq from "@/components/faq";
 import { getProducts, getBundles, formatINR } from "@/lib/commerce";
 import { BUSINESS, DELIVERY_CITIES } from "@/lib/products";
@@ -169,28 +170,27 @@ export default function Home() {
       </div>
 
       {/* ========================= PRODUCTS ========================= */}
-      <section id="products" className="section">
-        <div className="wrap">
+      <section id="products" className="products-section section">
+        <div className="products-section__corners" aria-hidden="true" />
+        <div className="wrap relative">
           <header className="mx-auto max-w-[46rem] text-center" data-reveal>
-            <h2 className="t-h1 mt-5">The jars. Made the slow way.</h2>
+            <h2 className="t-h1">A closer look at what we make.</h2>
             <p className="t-lead mx-auto mt-4">
-              We are starting with the things worth getting right first — the two most adulterated
-              foods on an Indian shelf. More harvests, in time.
+              Thoughtfully sourced essentials, made with care and rooted in Indian tradition.
             </p>
+            <div className="mt-6 flex items-center justify-center gap-3 text-[var(--color-brass)]">
+              <span aria-hidden="true" className="h-px w-24 bg-[var(--rule)]" />
+              <span aria-hidden="true" className="text-[0.7rem] leading-none">◆</span>
+              <span aria-hidden="true" className="h-px w-24 bg-[var(--rule)]" />
+            </div>
           </header>
 
-          <Rule className="mx-auto mt-9 max-w-[24rem]" />
-
           <div
-            className="mx-auto mt-12 grid max-w-[64rem] gap-6"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 19rem), 1fr))" }}
+            className="mx-auto mt-14 grid max-w-[76rem] gap-8"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 22rem), 1fr))" }}
           >
-            {products.map((p, i) => (
-              <ProductPlate
-                key={p.slug}
-                product={p}
-                plate={`PLATE ${String(i + 1).padStart(2, "0")}`}
-              />
+            {products.map((p) => (
+              <ProductPlate key={p.slug} product={p} />
             ))}
           </div>
         </div>
@@ -373,6 +373,9 @@ export default function Home() {
             </div>          </div>
         </div>
       </section>
+
+      {/* ========================= REVIEWS ========================= */}
+      <Reviews />
 
       {/* ========================= COMBOS ========================= */}
       <section className="section bg-[var(--color-paper-2)]">

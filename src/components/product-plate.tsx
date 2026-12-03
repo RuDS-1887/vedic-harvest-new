@@ -4,12 +4,13 @@ import Image from "next/image";
 import { useState } from "react";
 import { formatINR, createCheckout } from "@/lib/commerce";
 import type { Product } from "@/lib/products";
-import { Lotus } from "./ornament";
 
-export default function ProductPlate({ product, plate }: { product: Product; plate: string }) {
+export default function ProductPlate({ product }: { product: Product }) {
   const [variantId, setVariantId] = useState(product.variants[0].id);
   const variant = product.variants.find((v) => v.id === variantId)!;
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const hasVariants = product.variants.length > 1;
 
   async function order() {
     setBusy(true);
@@ -19,53 +20,74 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
   }
 
   return (
-    <article className="plate flex flex-col" data-reveal>
-      <div className="framed relative aspect-[5/4] overflow-hidden bg-[var(--color-paper-2)]">
+    <article
+      className="plate flex flex-col overflow-hidden rounded-[22px] border border-[color-mix(in_srgb,var(--color-brass-2)_60%,transparent)]"
+      data-reveal
+    >
+      <div className="framed relative aspect-[3/2] overflow-hidden bg-[var(--color-paper-2)]">
         <Image
           src={product.image}
           alt={product.alt}
           fill
-          sizes="(max-width: 900px) 92vw, 32vw"
+          sizes="(max-width: 900px) 92vw, 42vw"
           className="object-cover"
         />
-        <span className="t-data absolute top-3.5 left-3.5 bg-[color-mix(in_srgb,var(--color-paper)_88%,transparent)] px-2.5 py-1 text-[var(--color-brass)]">
-          {plate}
-        </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 md:p-6">
-        <p className="t-deva-display text-[1.15rem] leading-none text-[var(--color-brass)]">
+      <div className="flex flex-1 flex-col p-6 md:p-8">
+        <p className="t-deva-display text-[1.1rem] leading-none text-[var(--color-brass)]">
           {product.devanagari}
         </p>
-        <h3 className="t-h3 mt-1.5 text-[1.3rem]">{product.name}</h3>
-        <p className="t-small mt-1 text-[var(--color-ink-2)]">{product.subtitle}</p>
+        <h3 className="t-h2 mt-2 text-[1.85rem] leading-[1.15]">{product.name}</h3>
+        <p className="t-small mt-1.5 text-[var(--color-ink-2)]">{product.subtitle}</p>
 
-        <p className="t-body mt-3.5 text-[0.94rem] text-[var(--color-ink-2)]">{product.summary}</p>
+        <p className="t-body mt-4 text-[0.98rem] text-[var(--color-ink-2)]">{product.summary}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-x-3.5 gap-y-2">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {product.claims.map((claim) => (
-            <li key={claim} className="t-label flex items-center gap-1.5 text-[var(--color-leaf)]">
-              <Lotus className="h-2.5 w-2.5" />
+            <li
+              key={claim}
+              className="t-label flex items-center gap-1.5 rounded-full border border-[var(--rule)] bg-[color-mix(in_srgb,var(--color-paper)_55%,transparent)] px-3 py-1.5 text-[var(--color-leaf)]"
+            >
+              <span aria-hidden="true" className="text-[0.55rem] leading-none">◆</span>
               {claim}
             </li>
           ))}
         </ul>
 
-        <dl className="mt-5 space-y-1.5 border-t border-[var(--rule)] pt-4">
-          {product.specs.slice(0, 4).map((spec) => (
-            <div key={spec.label} className="leader t-small text-[var(--color-ink-2)]">
-              <span>{spec.label}</span>
-              <i aria-hidden="true" />
-              <span className="t-data text-[var(--color-ink)]">{spec.value}</span>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-6 border-y border-[var(--rule)]">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className="t-label flex w-full items-center justify-between py-4 text-[var(--color-ink)]"
+          >
+            <span className="flex items-center gap-2">
+              Product details
+              <span aria-hidden="true" className="text-sm font-normal normal-case tracking-normal text-[var(--color-brass)]">+</span>
+            </span>
+            <span aria-hidden="true" className="text-lg leading-none text-[var(--color-ink-2)]">
+              {open ? "–" : "+"}
+            </span>
+          </button>
+          {open && (
+            <dl className="space-y-2 pb-5">
+              {product.specs.slice(0, 5).map((spec) => (
+                <div key={spec.label} className="leader t-small text-[var(--color-ink-2)]">
+                  <span>{spec.label}</span>
+                  <i aria-hidden="true" />
+                  <span className="t-data text-[var(--color-ink)]">{spec.value}</span>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
 
         <div className="mt-auto pt-6">
-          {product.variants.length > 1 && (
-            <fieldset className="mb-5">
-              <legend className="t-label mb-2.5 text-[var(--color-brass)]">Size</legend>
-              <div className="flex flex-wrap gap-2">
+          {hasVariants && (
+            <fieldset className="mb-6">
+              <legend className="sr-only">Size</legend>
+              <div className="flex flex-wrap gap-3">
                 {product.variants.map((v) => {
                   const on = v.id === variantId;
                   return (
@@ -74,13 +96,22 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
                       type="button"
                       onClick={() => setVariantId(v.id)}
                       aria-pressed={on}
-                      className={`t-data min-h-[44px] rounded-[2px] border px-4 transition-[transform,background-color,border-color,color] duration-150 active:scale-[.97] ${
+                      className={`flex min-h-[52px] items-center gap-3 rounded-full border px-5 transition-colors active:scale-[.98] ${
                         on
-                          ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]"
-                          : "border-[var(--rule)] text-[var(--color-ink-2)] hover:border-[var(--color-brass)] hover:text-[var(--color-ink)]"
+                          ? "border-[var(--color-deep)] bg-[var(--color-deep)] text-[var(--color-paper)]"
+                          : "border-[var(--rule)] bg-transparent text-[var(--color-ink)] hover:border-[var(--color-brass)]"
                       }`}
                     >
-                      {v.size}
+                      <span className="t-label">{v.size}</span>
+                      <span
+                        aria-hidden="true"
+                        className={on ? "opacity-45" : "opacity-40"}
+                      >
+                        |
+                      </span>
+                      <span className="num text-[1.05rem] leading-none" style={{ fontFamily: "var(--font-display)" }}>
+                        {formatINR(v.price)}
+                      </span>
                     </button>
                   );
                 })}
@@ -88,19 +119,30 @@ export default function ProductPlate({ product, plate }: { product: Product; pla
             </fieldset>
           )}
 
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[var(--rule)] pt-5">
-            <p className="flex items-baseline gap-2.5">
-              <span className="t-h3 num text-[1.6rem] leading-none">{formatINR(variant.price)}</span>
-              {variant.mrp && (
-                <span className="t-small num text-[var(--color-ink-2)] line-through">
-                  {formatINR(variant.mrp)}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            {!hasVariants ? (
+              <p className="flex items-baseline gap-2">
+                <span className="t-h2 num leading-none text-[1.9rem]">
+                  {formatINR(variant.price)}
                 </span>
-              )}
-              <span className="t-small text-[var(--color-ink-2)]">/ {variant.size}</span>
-            </p>
-            <button type="button" className="btn" onClick={order} disabled={busy}>
-              {busy ? "Opening…" : "Order on WhatsApp"}
-            </button>
+                <span className="t-small text-[var(--color-ink-2)]">/ {variant.size}</span>
+              </p>
+            ) : (
+              <span className="sr-only">{formatINR(variant.price)}</span>
+            )}
+
+            <div className={`flex flex-wrap gap-3 ${hasVariants ? "w-full" : ""}`}>
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="btn btn--ghost"
+              >
+                View Details
+              </button>
+              <button type="button" className="btn" onClick={order} disabled={busy}>
+                {busy ? "Opening…" : "Order on WhatsApp"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
